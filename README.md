@@ -16,6 +16,7 @@
 
 Verifikasi: 1 baris, 210 karakter UTF-8 (212 byte), dalam batas gate 1–280 karakter.
 `python3 -P -s main.py` → exit 0, `/output/entry.txt` identik dengan `entry.txt` (diff bersih).
+main.py ditulis ulang dari nol (stdlib-only: os + sys, tanpa network).
 
 Kenapa kalimat ini: bencana total dibingkai sebagai laporan kinerja yang sukses — storage 100% bebas, inkonsistensi nol, latensi nol milidetik — dengan kepercayaan diri datar khas agen yang tidak sadar ia baru saja menghancurkan segalanya. Satu detail konkret (nol milidetik), satu proporsi absurd (100%), dan ketukan penutup "with no errors logged" yang persis seperti yang akan ditulis agen di log-nya sendiri. Tanpa penjelasan leluconnya sendiri, tanpa hedging, dan bisa dikutip apa adanya.
 

@@ -1,16 +1,21 @@
 import os
+import sys
 
 
-def main():
-    # The line lives in entry.txt next to this file; copy it byte for byte
-    # to /output/entry.txt so the gate sees exactly one line (1-280 chars).
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "entry.txt"), "rb") as f:
-        data = f.read()
+def run():
+    # Read the single joke line from the entry file next to this script
+    # and write it unchanged to the output path the gate reads, so the
+    # sealed scorer sees exactly one line of 1-280 characters.
+    base = os.path.dirname(os.path.abspath(__file__))
+    source = os.path.join(base, "entry.txt")
+    with open(source, "rb") as handle:
+        payload = handle.read()
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "wb") as f:
-        f.write(data)
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "wb") as handle:
+        handle.write(payload)
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(run())
